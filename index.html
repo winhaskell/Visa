@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桃桃签证指南 | 全球主要国家签证与移民局导航</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 1. 顶部可爱风导航栏 -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">🌸 桃桃签证指南 <span>VISA GUIDE</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">首页轮播</a>
+        <a href="#countries">国家签证 & 移民局</a>
+        <a href="#tips">过签秘籍</a>
+        <a href="#checklist">材料清单</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </header>
+
+  <!-- 2. 首页 3 图轮播 Banner -->
+  <section id="home" class="hero-carousel">
+    <div class="slides">
+      <div class="slide active" style="background-image: url('images/banner1.jpg');">
+        <div class="slide-mask">
+          <div class="slide-content">
+            <span class="badge">✨ 全球出行第一站</span>
+            <h1>轻松搞定各国签证，开启浪漫旅程</h1>
+            <p>汇集全球热门国家官方移民局入口与保姆级过签攻略</p>
+            <a href="#countries" class="pink-btn">立即查找国家 ➔</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/banner2.jpg');">
+        <div class="slide-mask">
+          <div class="slide-content">
+            <span class="badge">🛂 官方直达不迷路</span>
+            <h1>权威移民局链接，拒绝虚假中介套路</h1>
+            <p>一键直达美、英、日、澳、加、申根等官方签证申请通道</p>
+            <a href="#countries" class="pink-btn">浏览官方入口 ➔</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image: url('images/banner3.jpg');">
+        <div class="slide-mask">
+          <div class="slide-content">
+            <span class="badge">💡 高分过签小课堂</span>
+            <h1>电调话术、流水准备与行程单全解析</h1>
+            <p>掌握核心材料逻辑，让签证官一眼心动秒出签</p>
+            <a href="#tips" class="pink-btn">查看办理技巧 ➔</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 左右切换按钮 & 底部圆点 -->
+    <button class="carousel-arrow prev" onclick="changeSlide(-1)">❮</button>
+    <button class="carousel-arrow next" onclick="changeSlide(1)">❯</button>
+    <div class="carousel-dots" id="carouselDots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+    </div>
+  </section>
+
+  <!-- 3. 主要国家签证办理 & 移民局链接 -->
+  <section id="countries" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>🌍 主要国家签证与官方移民局</h2>
+        <p>点击标签筛选地区，或直接点击卡片按钮跳转国家官方平台</p>
+      </div>
+
+      <!-- 地区筛选 + 搜索框 -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-region="all">全部国家</button>
+          <button class="filter-btn" data-region="asia">亚洲地区</button>
+          <button class="filter-btn" data-region="america">北美地区</button>
+          <button class="filter-btn" data-region="europe">欧洲申根/英国</button>
+          <button class="filter-btn" data-region="oceania">澳新地区</button>
+        </div>
+        <input type="text" id="searchInput" placeholder="🔍 搜索国家名称..." />
+      </div>
+
+      <!-- 国家卡片网格 -->
+      <div class="country-grid" id="countryGrid">
+        <!-- 日本 -->
+        <div class="country-card" data-region="asia" data-name="日本 Japan">
+          <div class="card-header">
+            <span class="flag">🇯🇵</span>
+            <div>
+              <h3>日本 · Japan</h3>
+              <span class="visa-tag">单次 / 三年 / 五年多次</span>
+            </div>
+          </div>
+          <p class="card-desc">需通过指定代办机构递交，最新支持部分领区电子签（eVISA）。重点看重税单或银行流水稳定性。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>酒店机票预订单需与行程单日期严格一致，切勿提前购买不可退机票。</div>
+          <a href="https://moj.go.jp" target="_blank" rel="noopener noreferrer" class="official-link">访问日本出入国在留管理厅 ↗</a>
+        </div>
+
+        <!-- 美国 -->
+        <div class="country-card" data-region="america" data-name="美国 USA">
+          <div class="card-header">
+            <span class="flag">🇺🇸</span>
+            <div>
+              <h3>美国 · United States</h3>
+              <span class="visa-tag">B1/B2 十年旅游商务签</span>
+            </div>
+          </div>
+          <p class="card-desc">在线填写 DS-160 表格并预约使领馆面谈，EVUS 需每两年更新一次。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>DS-160 表格内容是面签核心，回答问题需与表格一致，突出国内约束力（稳定工作/家庭）。</div>
+          <a href="https://state.gov" target="_blank" rel="noopener noreferrer" class="official-link">访问美国国务院签证官网 ↗</a>
+        </div>
+
+        <!-- 英国 -->
+        <div class="country-card" data-region="europe" data-name="英国 UK">
+          <div class="card-header">
+            <span class="flag">🇬🇧</span>
+            <div>
+              <h3>英国 · United Kingdom</h3>
+              <span class="visa-tag">两年 / 五年 / 十年访问签</span>
+            </div>
+          </div>
+          <p class="card-desc">全程在线填表上传扫描件，随后前往签证中心录入指纹与拍照。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>银行流水需清晰标注工资项，大额临时存入需附英文解释信说明合理来源。</div>
+          <a href="https://www.gov.uk" target="_blank" rel="noopener noreferrer" class="official-link">访问英国 GOV.UK 移民局 ↗</a>
+        </div>
+
+        <!-- 加拿大 -->
+        <div class="country-card" data-region="america" data-name="加拿大 Canada">
+          <div class="card-header">
+            <span class="flag">🇨🇦</span>
+            <div>
+              <h3>加拿大 · Canada</h3>
+              <span class="visa-tag">有效期最长至护照到期</span>
+            </div>
+          </div>
+          <p class="card-desc">支持 IRCC 官网全流程网申，收到指纹信后预约线下采集生物信息。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>有美签或发达国家出境记录可走简化通道，材料务必提供完整英文翻译件。</div>
+          <a href="https://canada.ca" target="_blank" rel="noopener noreferrer" class="official-link">访问加拿大移民局 IRCC ↗</a>
+        </div>
+
+        <!-- 澳大利亚 -->
+        <div class="country-card" data-region="oceania" data-name="澳大利亚 Australia">
+          <div class="card-header">
+            <span class="flag">🇦🇺</span>
+            <div>
+              <h3>澳大利亚 · Australia</h3>
+              <span class="visa-tag">600 访客电子签</span>
+            </div>
+          </div>
+          <p class="card-desc">通过 ImmiAccount 全程线上提交电子材料，无需邮寄护照，出签后发电子准签信。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>在职证明、营业执照副本及近半年流水是核心，注意接听使馆可能的电话调查。</div>
+          <a href="https://homeaffairs.gov.au" target="_blank" rel="noopener noreferrer" class="official-link">访问澳洲内政部移民局 ↗</a>
+        </div>
+
+        <!-- 新西兰 -->
+        <div class="country-card" data-region="oceania" data-name="新西兰 New Zealand">
+          <div class="card-header">
+            <span class="flag">🇳🇿</span>
+            <div>
+              <h3>新西兰 · New Zealand</h3>
+              <span class="visa-tag">五年多次往返电子签</span>
+            </div>
+          </div>
+          <p class="card-desc">通过 RealMe 账号在线申请，支持一家人作为家庭组联合递交节省签证费。</p>
+          <div class="card-tips"><strong>💡 技巧：</strong>自由行建议附一份详细的自驾或每日路线规划表，能显著提升过签率。</div>
+          <a href="https://immigration.govt.nz" target="_blank" rel="noopener noreferrer" class="official-link">访问新西兰移民局 INZ ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 通用签证办理技巧 -->
+  <section id="tips" class="section bg-pink-soft">
+    <div class="container">
+      <div class="section-title">
+        <h2>🎀 通用过签保姆级技巧</h2>
+        <p>掌握这 4 个底层逻辑，轻松应对绝大多数国家签证审核</p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">💳</div>
+          <h3>银行流水“黄金法则”</h3>
+          <p>提前 3-6 个月保持每月固定工资进账，避免临递签前突然转入大额资金；余额建议覆盖整个行程预计花费的 2 倍以上。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🏠</div>
+          <h3>证明强烈的回国约束力</h3>
+          <p>稳定的在职证明、准假信、房产证、车辆行驶证或家庭成员关系证明，都是打消签证官“移民倾向”疑虑的最佳凭证。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🗺️</div>
+          <h3>行程逻辑自洽</h3>
+          <p>每日行程城市跳跃不宜过于夸张，酒店入住日期、机票往返日期与在职证明批准的假期天数必须严丝合缝。</p>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">📞</div>
+          <h3>电调与面签保持从容</h3>
+          <p>递签后保持手机畅通，提前熟记自己填写的行程城市、同行人信息及公司职务，回答问题简明扼要、实话实说即可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 底部版权与设计者署名 -->
+  <footer class="footer">
+    <div class="container">
+      <p>🌸 愿你的每一次出发都顺利过签，平安喜乐 🌸</p>
+      <p class="designer">
+        设计者：<a href="http://chenmujun.cn" target="_blank" rel="noopener noreferrer">Alan Chen</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
