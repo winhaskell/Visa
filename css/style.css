@@ -453,3 +453,105 @@ body {
     height: 400px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 4.5 互动材料清单样式 */
+.checklist-box {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px 32px;
+  border: 1.5px solid #ffe0e6;
+  box-shadow: var(--shadow);
+}
+
+.checklist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px dashed var(--pink-light);
+  font-weight: 700;
+  color: var(--pink-hover);
+}
+
+.reset-btn {
+  background: var(--bg-soft);
+  color: var(--pink-primary);
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.reset-btn:hover {
+  background: var(--pink-primary);
+  color: var(--white);
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #fff9fa;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.check-item:hover {
+  border-color: var(--pink-light);
+  background: #fff2f5;
+}
+
+.check-item input[type="checkbox"] {
+  accent-color: var(--pink-primary);
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.check-text strong {
+  display: block;
+  font-size: 15px;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+  transition: color 0.25s;
+}
+
+.check-text small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 勾选后的完成状态 */
+.check-item input[type="checkbox"]:checked + .checkmark + .check-text strong {
+  text-decoration: line-through;
+  color: #b59aa1;
+}
