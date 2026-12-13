@@ -61,3 +61,45 @@ filterBtns.forEach((btn) => {
 });
 
 searchInput.addEventListener("input", filterCards);
+
+
+
+
+
+
+// 4. 签证材料清单打勾进度与本地记忆
+const checkboxes = document.querySelectorAll(".visa-check");
+const progressText = document.getElementById("progressText");
+
+function updateChecklistState() {
+  let checkedCount = 0;
+  const savedState = {};
+
+  checkboxes.forEach((box) => {
+    const id = box.getAttribute("data-id");
+    savedState[id] = box.checked;
+    if (box.checked) checkedCount++;
+  });
+
+  localStorage.setItem("visaChecklistProgress", JSON.stringify(savedState));
+  if (progressText) {
+    progressText.innerText = `已完成：${checkedCount} / ${checkboxes.length} 项`;
+  }
+}
+
+// 页面加载时恢复上次勾选记录
+const storedProgress = JSON.parse(localStorage.getItem("visaChecklistProgress") || "{}");
+checkboxes.forEach((box) => {
+  const id = box.getAttribute("data-id");
+  if (storedProgress[id]) {
+    box.checked = true;
+  }
+  box.addEventListener("change", updateChecklistState);
+});
+updateChecklistState();
+
+// 重置清单按钮
+function resetChecklist() {
+  checkboxes.forEach((box) => (box.checked = false));
+  updateChecklistState();
+}
