@@ -118,15 +118,23 @@ body {
   pointer-events: auto;
 }
 
+ 
+
 .slide-mask {
   height: 100%;
-  background: linear-gradient(135deg, rgba(255, 117, 143, 0.72), rgba(74, 44, 52, 0.55));
+  background: rgba(0, 0, 0, 0.2); /* 仅保留 20% 极浅底色，原图色彩完全通透 */
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 0 20px;
 }
+
+
+
+
+
+
 
 .slide-content {
   max-width: 680px;
